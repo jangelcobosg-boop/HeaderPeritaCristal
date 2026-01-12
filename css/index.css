@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000000;
+    /* NUEVO: Como el header ahora es fijo, necesitamos empujar el cuerpo hacia abajo
+       para que el contenido no quede escondido detrás del header al cargar la página.
+       Usa la misma altura que tu header inicial. */
+    padding-top: 6.375rem; 
+}
+
+/* NUEVO: Necesitamos apuntar al contenedor principal <header> para fijarlo */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999; /* Asegura que quede por encima de todo */
+}
+
+.header__block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    background-color: #000000; /* Color negro sólido inicial */
+    width: 100%;
+    height: 6.375rem;
+    border-bottom: .0313rem solid #b3b1b1;
+    
+    /* NUEVO: Transición suave para el cambio de color de fondo */
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+
+    /* --- ESTILOS CUANDO SE HACE SCROLL --- */
+    /* Cuando el <header> tiene la clase 'scrolled', aplicamos esto al bloque: */
+    header.scrolled & {
+        /* Color "cristal": Negro al 80% de opacidad */
+        background-color: rgba(0, 0, 0, 0.8); 
+        /* Opcional: quitar o cambiar el borde al hacer scroll */
+        border-bottom: .0313rem solid rgba(179, 177, 177, 0.3);
+    }
+    /* ------------------------------------ */
+
+
+    & .header__info, 
+    & .header__shop {
+        flex: 1; 
+    }
+
+    & .header__info {
+        & nav {
+            & ul {
+                display: flex;
+                gap: 30px;
+                list-style: none;
+
+                & a {
+                    text-decoration: none;
+                    color: #FFFFFF;
+                    font-family: 'Arial', sans-serif;
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+
+    & .header__logo {
+        display: flex;
+        justify-content: center;
+        height: 100%;
+        align-items: center;
+
+        & img {
+            max-height: 80%; /* Altura inicial grande */
+            width: auto;
+            display: block;
+            
+            /* NUEVO: Transición suave para el cambio de tamaño de la imagen */
+            transition: max-height 0.4s ease;
+
+            /* --- ESTILO DE IMAGEN AL HACER SCROLL --- */
+            header.scrolled & {
+                /* Hacemos que el logo sea mucho más pequeño (ej. 50%) */
+                 max-height: 50%; 
+            }
+             /* ------------------------------------ */
+        }
+    }
+
+    & .header__shop {
+        display: flex;
+        justify-content: flex-end;
+        
+        & a {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-size: 1.5rem;
+        }
+    }
+}
+
+h1 {
+    font-size: 400px
+    ;
+    color: white;
+}
+
+
